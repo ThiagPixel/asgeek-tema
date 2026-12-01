@@ -1,0 +1,339 @@
+/* ==========================================================================
+   ASGEEK — tema pixel/neon para Montink (tema3)
+   Colar em: Editor de Temas > Configs > Scripts & CSS Personalizados > CSS Personalizado
+   As classes usadas (.cabecalho, .anuncio, .produto, .botao...) são as do tema3.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap");
+
+:root {
+  --ag-bg: #070b16;
+  --ag-bg-2: #0b1120;
+  --ag-surface: #0d1124;
+  --ag-surface-2: #121a36;
+  --ag-line: #1e2a52;
+  --ag-blue: #1f8bff;
+  --ag-cyan: #29c4ff;
+  --ag-purple: #7b61ff;
+  --ag-pink: #ff4fd8;
+  --ag-text: #e8eeff;
+  --ag-muted: #9aa6c8;
+  --ag-glow: 0 0 0 1px rgba(41, 196, 255, .35), 0 0 18px rgba(31, 139, 255, .35), 0 0 42px rgba(123, 97, 255, .18);
+  --ag-pixel: "Silkscreen", ui-monospace, monospace; /* pixel com acentos (Ç, Ã, Ú) */
+  --ag-font: "Chakra Petch", system-ui, sans-serif;
+  /* borda "pixelada" de 2px, feita com sombras em degrau */
+  --ag-pixel-border:
+    0 -3px 0 0 var(--ag-c, var(--ag-blue)), 0 3px 0 0 var(--ag-c, var(--ag-blue)),
+    -3px 0 0 0 var(--ag-c, var(--ag-blue)), 3px 0 0 0 var(--ag-c, var(--ag-blue));
+}
+
+/* ---------- Base ---------------------------------------------------------- */
+html, body { background: var(--ag-bg) !important; color: var(--ag-text); }
+
+#render-mode, #display-mode {
+  background-color: var(--ag-bg) !important;
+  /* céu estrelado + grade sutil, tudo em CSS (zero imagem) */
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 71% 9%, rgba(158,210,255,.6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 38% 62%, rgba(123,97,255,.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 44%, rgba(255,255,255,.45) 50%, transparent 51%),
+    radial-gradient(2px 2px at 55% 85%, rgba(255,79,216,.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 78%, rgba(41,196,255,.5) 50%, transparent 51%),
+    radial-gradient(900px 500px at 85% -10%, rgba(123,97,255,.16), transparent 70%),
+    radial-gradient(800px 500px at -10% 30%, rgba(31,139,255,.12), transparent 70%),
+    linear-gradient(rgba(41,196,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41,196,255,.035) 1px, transparent 1px) !important;
+  background-size: 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px,
+    100% 100%, 100% 100%, 32px 32px, 32px 32px !important;
+  background-attachment: fixed;
+}
+
+:is(#render-mode, #display-mode) :where(p, span, a, li, h1, h2, h3, h4, h5, h6, button, input, select, textarea, label, div) {
+  font-family: var(--ag-font);
+}
+
+::selection { background: var(--ag-pink); color: #fff; }
+
+* { scrollbar-color: var(--ag-blue) var(--ag-bg); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ag-bg); }
+::-webkit-scrollbar-thumb { background: var(--ag-blue); border: 2px solid var(--ag-bg); }
+
+/* Seções do editor: deixa o fundo estrelado aparecer */
+:is(#render-mode, #display-mode) section[id]:not(#cabecalho) { background-color: transparent !important; }
+
+/* ---------- Anúncio (barra do topo) --------------------------------------- */
+:is(#render-mode, #display-mode) .anuncio {
+  background: linear-gradient(90deg, #1f5bff, var(--ag-purple) 50%, var(--ag-pink)) !important;
+  color: #fff !important;
+  border-bottom: 2px solid rgba(255,255,255,.12);
+}
+:is(#render-mode, #display-mode) .anuncio .texto {
+  font-family: var(--ag-pixel) !important;
+  font-size: 13px !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+
+/* ---------- Cabeçalho ----------------------------------------------------- */
+:is(#render-mode, #display-mode) .cabecalho {
+  background: rgba(7, 11, 22, .82) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ag-line);
+  box-shadow: 0 1px 0 rgba(41,196,255,.15), 0 10px 30px rgba(0,0,0,.35);
+}
+.cabecalho .logo {
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgba(31,139,255,.45));
+  transition: filter .2s, transform .2s;
+}
+.cabecalho a:hover .logo { filter: drop-shadow(0 0 14px rgba(41,196,255,.8)); transform: translateY(-1px); }
+
+.cabecalho svg { color: var(--ag-text); transition: color .15s, transform .15s; }
+.cabecalho a:hover svg, .cabecalho button:hover svg { color: var(--ag-cyan); transform: translateY(-1px); }
+
+.cabecalho .nome, .cabecalho .menu, .cabecalho .menu * { color: var(--ag-text) !important; }
+.cabecalho .nome {
+  font-family: var(--ag-pixel) !important;
+  font-size: 13px !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.cabecalho a:hover .nome, .cabecalho .nome:hover { color: var(--ag-cyan) !important; text-shadow: 0 0 10px rgba(41,196,255,.6); }
+
+/* ---------- Títulos de seção ---------------------------------------------- */
+:is(#render-mode, #display-mode) .titulo {
+  font-family: var(--ag-pixel) !important;
+  color: var(--ag-text) !important;
+  font-size: clamp(18px, 2.6vw, 30px) !important;
+  line-height: 1.5 !important;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--ag-purple), 0 0 22px rgba(31,139,255,.45);
+}
+:is(#render-mode, #display-mode) .titulo::before { content: "▸ "; color: var(--ag-cyan); text-shadow: none; }
+
+/* ---------- Botões --------------------------------------------------------- */
+:is(#render-mode, #display-mode) .botao {
+  --ag-c: var(--ag-cyan);
+  font-family: var(--ag-pixel) !important;
+  font-size: 14px !important;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  background: var(--ag-blue) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: var(--ag-pixel-border), 4px 4px 0 3px rgba(0,0,0,.55);
+  transition: transform .12s, box-shadow .12s, background .12s;
+}
+:is(#render-mode, #display-mode) .botao:hover {
+  background: var(--ag-purple) !important;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--ag-pixel-border), 6px 6px 0 3px rgba(0,0,0,.55), 0 0 24px rgba(123,97,255,.55);
+}
+:is(#render-mode, #display-mode) .botao:active { transform: translate(2px, 2px); box-shadow: var(--ag-pixel-border); }
+
+/* Botão de carrinho dentro do card do produto: discreto */
+:is(#render-mode, #display-mode) .produto .botao {
+  font-size: 0 !important;
+  background: rgba(13,17,36,.85) !important;
+  box-shadow: 0 0 0 2px var(--ag-line);
+  border-radius: 6px !important;
+}
+:is(#render-mode, #display-mode) .produto .botao svg { color: var(--ag-cyan); }
+:is(#render-mode, #display-mode) .produto .botao:hover { background: var(--ag-blue) !important; transform: none; box-shadow: 0 0 0 2px var(--ag-cyan), 0 0 16px rgba(41,196,255,.6); }
+:is(#render-mode, #display-mode) .produto .botao:hover svg { color: #fff; }
+
+/* ---------- Grade de produtos --------------------------------------------- */
+:is(#render-mode, #display-mode) .produtos { --catalog-col-gap: 18px !important; --catalog-row-gap: 22px !important; }
+
+:is(#render-mode, #display-mode) .produto {
+  position: relative;
+  background: linear-gradient(180deg, var(--ag-surface-2), var(--ag-surface)) !important;
+  border: 2px solid var(--ag-line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .2s ease, border-color .2s, box-shadow .2s;
+}
+:is(#render-mode, #display-mode) .produto:hover {
+  transform: translateY(-4px);
+  border-color: var(--ag-cyan);
+  box-shadow: var(--ag-glow);
+}
+:is(#render-mode, #display-mode) .produto img { transition: transform .35s ease; }
+:is(#render-mode, #display-mode) .produto:hover img { transform: scale(1.04); }
+
+/* selo de desconto (-14%) */
+:is(#render-mode, #display-mode) .produto [class*="group/media"] > span.absolute {
+  font-family: var(--ag-pixel) !important;
+  font-size: 12px !important;
+  background: var(--ag-pink) !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.5);
+  padding: 6px 7px !important;
+}
+
+:is(#render-mode, #display-mode) .favoritar {
+  background: rgba(7,11,22,.7) !important;
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--ag-line) !important;
+  color: var(--ag-text) !important;
+}
+:is(#render-mode, #display-mode) .favoritar:hover { border-color: var(--ag-pink) !important; color: var(--ag-pink) !important; }
+
+:is(#render-mode, #display-mode) .produto .desconto { color: var(--ag-muted) !important; opacity: .8; }
+:is(#render-mode, #display-mode) .produto .valor {
+  color: var(--ag-cyan) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 12px rgba(41,196,255,.35);
+}
+:is(#render-mode, #display-mode) .parcela-badge {
+  background: rgba(123,97,255,.14) !important;
+  border: 1px solid rgba(123,97,255,.45) !important;
+  border-radius: 4px !important;
+}
+:is(#render-mode, #display-mode) .parcela { color: #c9bfff !important; }
+:is(#render-mode, #display-mode) .cores p { color: var(--ag-muted) !important; text-transform: uppercase; font-size: 11px !important; letter-spacing: .08em; }
+
+/* Áreas de texto do card herdam o fundo escuro */
+:is(#render-mode, #display-mode) .produto > div:last-child,
+:is(#render-mode, #display-mode) .produto > div + div { background: transparent !important; color: var(--ag-text); }
+
+/* ---------- Cards de informação / serviços --------------------------------- */
+:is(#render-mode, #display-mode) .servico {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-line);
+  border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+:is(#render-mode, #display-mode) .servico:hover { border-color: var(--ag-blue); box-shadow: var(--ag-glow); }
+:is(#render-mode, #display-mode) .servico svg { color: var(--ag-cyan) !important; filter: drop-shadow(0 0 6px rgba(41,196,255,.5)); }
+
+/* ---------- Rodapé --------------------------------------------------------- */
+:is(#render-mode, #display-mode) .rodape {
+  background: #05070f !important;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--ag-blue), var(--ag-purple), var(--ag-pink)) 1;
+}
+/* títulos das colunas do rodapé (o tema3 usa <span class="font-semibold"> e não <h3>) */
+:is(#render-mode, #display-mode) .rodape :is(h2, h3, h4, span.font-semibold, span.font-semibold p) {
+  font-family: var(--ag-pixel) !important;
+  font-size: 13px !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ag-cyan) !important;
+}
+.rodape a { color: var(--ag-muted) !important; transition: color .15s, padding-left .15s; }
+.rodape a:hover { color: #fff !important; padding-left: 4px; }
+
+/* ---------- Pop-up de cupons ---------------------------------------------- */
+.promoted-coupons-popup__toggle,
+.promoted-coupons-popup__panel {
+  background: var(--ag-surface) !important;
+  color: var(--ag-text) !important;
+  border: 1px solid var(--ag-blue) !important;
+  box-shadow: var(--ag-glow) !important;
+}
+.coupon-trigger-title, .coupon-benefit-title { font-family: var(--ag-pixel) !important; font-size: 12px !important; color: var(--ag-cyan) !important; }
+.coupon-code-value { font-family: var(--ag-pixel) !important; color: var(--ag-pink) !important; }
+.coupon-copy-button { background: var(--ag-blue) !important; color: #fff !important; }
+
+/* ==========================================================================
+   Faixa "Escolha seu personagem" (criada pelo asgeek-tema.js)
+   ========================================================================== */
+.ag-squad {
+  width: min(1200px, 92%);
+  margin: 36px auto 18px;
+  font-family: var(--ag-font);
+  color: var(--ag-text);
+}
+.ag-squad__head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+:is(#render-mode, #display-mode) .ag-squad__title {
+  margin: 0;
+  font-family: var(--ag-pixel);
+  font-size: clamp(18px, 2.6vw, 30px);
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--ag-purple), 0 0 22px rgba(31,139,255,.45);
+}
+:is(#render-mode, #display-mode) .ag-squad__title span { color: var(--ag-cyan); }
+:is(#render-mode, #display-mode) .ag-squad__sub { margin: 6px 0 0; color: var(--ag-muted); font-size: 15px; }
+.ag-squad__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+
+.ag-card {
+  --ag-c: var(--ag-blue);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none !important;
+  color: var(--ag-text) !important;
+  background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--ag-c) 22%, transparent), transparent 70%), var(--ag-surface);
+  border: 2px solid color-mix(in srgb, var(--ag-c) 45%, var(--ag-line));
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s, border-color .2s;
+}
+.ag-card:hover, .ag-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--ag-c);
+  box-shadow: 0 0 0 1px var(--ag-c), 0 0 28px color-mix(in srgb, var(--ag-c) 55%, transparent);
+  outline: none;
+}
+.ag-card__img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+  transition: transform .3s ease;
+}
+.ag-card:hover .ag-card__img { transform: scale(1.06) rotate(-1deg); }
+.ag-card__body { padding: 12px 14px 14px; border-top: 2px dashed color-mix(in srgb, var(--ag-c) 35%, transparent); }
+:is(#render-mode, #display-mode) .ag-card__name {
+  display: block;
+  font-family: var(--ag-pixel);
+  font-size: 16px;
+  color: var(--ag-c);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--ag-c) 60%, transparent);
+  margin-bottom: 6px;
+}
+:is(#render-mode, #display-mode) .ag-card__role { display: block; font-size: 13px; color: var(--ag-muted); line-height: 1.3; }
+:is(#render-mode, #display-mode) .ag-card__cta {
+  position: absolute; top: 10px; right: 10px;
+  font-family: var(--ag-pixel); font-size: 11px;
+  background: var(--ag-c); color: #fff;
+  padding: 5px 6px;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity .2s, transform .2s;
+}
+:is(#render-mode, #display-mode) .ag-card:hover .ag-card__cta { opacity: 1; transform: none; }
+
+/* ---------- Responsivo ----------------------------------------------------- */
+@media (max-width: 900px) {
+  .ag-squad__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 42%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .ag-card { scroll-snap-align: start; }
+  .ag-card__cta { opacity: 1; transform: none; }
+}
+@media (max-width: 640px) {
+  .anuncio .texto { font-size: 11px !important; }
+  .ag-squad { margin-top: 24px; }
+  .ag-squad__grid { grid-auto-columns: 46%; gap: 12px; }
+  .ag-squad__sub { font-size: 13px; }
+  :is(#render-mode, #display-mode) .produto:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
